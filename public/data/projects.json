@@ -1,0 +1,58 @@
+[
+  {
+    "id": "smart-email-reply",
+    "title": "Smart Email Reply Generator",
+    "featured": true,
+    "summary": "End-to-end NLP pipeline that classifies email intent across categories and generates contextual replies. Uses DistilBERT for intent classification and a template-based system for reply generation.",
+    "detail": "Benchmarked generative models (T5, Flan-T5) against a template-based approach, selecting the template system after empirical testing showed more reliable output. Deployed as a live Streamlit web app on Hugging Face Spaces.",
+    "tags": ["NLP", "DistilBERT", "Streamlit", "HuggingFace", "Python"],
+    "metrics": ["Intent classification", "Template-based reply gen", "Streamlit deployment"],
+    "images": ["/images/email-1.jpg", "/images/email-2.jpg"],
+    "repo": "nandkishor-ux/smart-email-reply",
+    "links": { "demo": "", "github": "https://github.com/nandkishor-ux/smart-email-reply" }
+  },
+  {
+    "id": "student-performance",
+    "title": "Student Performance Prediction",
+    "featured": false,
+    "summary": "ML Regression model predicting student math scores using Random Forest on a Kaggle dataset. Features full EDA, categorical encoding, and feature importance analysis.",
+    "detail": "Encoded categorical features (gender, parental education, lunch, test prep) and used reading & writing scores as key predictors with an R² score of 0.85.",
+    "tags": ["Scikit-learn", "Random Forest", "EDA", "Python"],
+    "metrics": ["R² score of 0.85", "MAE of 4.70 marks", "Kaggle dataset"],
+    "repo": "nandkishor-ux/Student_perfomance_prediction",
+    "links": { "demo": "", "github": "https://github.com/nandkishor-ux/Student_perfomance_prediction" }
+  },
+  {
+    "id": "heart-disease-risk",
+    "title": "Heart Disease Risk Prediction",
+    "featured": false,
+    "summary": "End-to-end ML web app predicting heart disease risk using Random Forest with Flask deployment. Achieves 85%+ accuracy on the UCI Cleveland dataset.",
+    "detail": "Optimized a Random Forest classifier using GridSearchCV, outperforming Logistic Regression and Gradient Boosting. Evaluated using AUC-ROC (0.8674) and classification metrics. Deployed as a Flask web app.",
+    "tags": ["Scikit-learn", "Random Forest", "Flask", "Healthcare ML"],
+    "metrics": ["85%+ accuracy", "AUC-ROC: 0.8674", "Flask web app"],
+    "repo": "nandkishor-ux/Heart_disease_risk_prediction",
+    "links": { "demo": "", "github": "https://github.com/nandkishor-ux/Heart_disease_risk_prediction" }
+  },
+  {
+    "id": "house-price-prediction",
+    "title": "House Price Prediction",
+    "featured": false,
+    "summary": "A regression model that predicts house prices based on property features like area, bedrooms, location, and other attributes. Built with Scikit-learn and evaluated on real estate data.",
+    "detail": "Feature-engineered categorical and numerical attributes, trained multiple regression models, and selected the best performer through cross-validation. Visualized feature correlations and price distributions.",
+    "tags": ["Scikit-learn", "Regression", "EDA", "Python"],
+    "metrics": ["Multiple regression models", "Cross-validation", "Feature correlation"],
+    "repo": "nandkishor-ux/house-price-prediciton",
+    "links": { "demo": "", "github": "https://github.com/nandkishor-ux/house-price-prediciton" }
+  },
+  {
+    "id": "library-management",
+    "title": "Library Management System",
+    "featured": false,
+    "summary": "A console-based library management application built in Java using OOP principles and data structures. Manages book inventory, member records, and borrowing workflows.",
+    "detail": "Implements core data structures (arrays, lists, maps) for book and member management. Features include add/remove books, issue/return tracking, and search by title or author — all through a clean console interface.",
+    "tags": ["Java", "OOP", "Data Structures", "Console App"],
+    "metrics": ["Book inventory management", "Issue/return tracking", "OOP design"],
+    "repo": "nandkishor-ux/library-management-system",
+    "links": { "demo": "", "github": "https://github.com/nandkishor-ux/library-management-system" }
+  }
+]

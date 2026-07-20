@@ -1,0 +1,201 @@
+/* ================================================================== */
+/*  IVRESSE-STYLE LETTER REVEAL                                        */
+/*  Each letter: opacity 0→1, blur 12px→0, scale 0.8→1                */
+/*  Stagger: calc(var(--char-index) * 0.06s + 0.2s)                    */
+/* ================================================================== */
+.ivr-letter {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(12px);
+  transform: scale(0.8) translateZ(0);
+  will-change: opacity, filter, transform;
+  transition: opacity 1.2s var(--ease-ivress),
+              filter 1.8s var(--ease-ivress),
+              transform 0.9s var(--ease-ivress);
+  transition-delay: calc(var(--char-index) * 0.06s + 0.2s);
+}
+
+.ivr-letter.is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: scale(1) translateZ(0);
+}
+
+.ivr-letter.space {
+  display: inline;
+  white-space: pre;
+}
+
+/* ================================================================== */
+/*  IVRESSE-STYLE SPLIT TEXT (character comes from below)              */
+/*  translate3d(0, 100%, 0) → translateZ(0)                            */
+/* ================================================================== */
+.ivr-split-char {
+  display: inline-block;
+  transform: translate3d(0, 100%, 0);
+  will-change: transform;
+  transition: transform 1.4s var(--ease-ivress);
+  transition-delay: calc(var(--char-index) * 0.08s);
+}
+
+.ivr-split-char.is-visible {
+  transform: translateZ(0);
+}
+
+.ivr-split-char.space {
+  display: inline;
+  white-space: pre;
+  min-width: 0.3em;
+}
+
+/* ================================================================== */
+/*  IVRESSE-STYLE PROLOGUE OVERLAY                                     */
+/* ================================================================== */
+.ivr-prologue {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: background 1.2s var(--ease-ivress),
+              opacity 0.8s var(--ease-ivress),
+              visibility 0.8s var(--ease-ivress);
+}
+
+.ivr-prologue.is-hidden {
+  background: transparent;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.ivr-prologue__text {
+  font-family: var(--font-heading);
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  color: #fff;
+  letter-spacing: var(--tracking-wide);
+  line-height: 1.8;
+  pointer-events: none;
+}
+
+/* ================================================================== */
+/*  IVRESSE-STYLE LOADING SCREEN                                       */
+/* ================================================================== */
+.ivr-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  opacity: 0;
+  transition: opacity 0.8s var(--ease-ivress);
+  pointer-events: none;
+}
+
+.ivr-loader::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #000;
+}
+
+.ivr-loader.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ivr-loader.is-fading {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ivr-loader__value {
+  font-family: var(--font-heading);
+  font-weight: var(--weight-regular);
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.9);
+  position: relative;
+  z-index: 1;
+}
+
+.ivr-loader__percent {
+  font-size: 0.5em;
+}
+
+.ivr-loader__bar {
+  width: 120px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.15);
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.ivr-loader__bar-fill {
+  height: 100%;
+  background: var(--color-primary);
+  width: 0%;
+  transition: width 0.15s linear;
+}
+
+/* ================================================================== */
+/*  SCROLL SECTION (story-style full-screen reveal)                    */
+/* ================================================================== */
+.ivr-scroll-section {
+  min-height: 60vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: var(--space-20) 0;
+}
+
+.ivr-scroll-section__content {
+  opacity: 0;
+  filter: blur(8px);
+  transform: scale(0.95) translateZ(0);
+  transition: opacity 1.2s var(--ease-ivress),
+              filter 1.6s var(--ease-ivress),
+              transform 0.9s var(--ease-ivress);
+}
+
+.ivr-scroll-section__content.is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: scale(1) translateZ(0);
+}
+
+/* ================================================================== */
+/*  REDUCED MOTION                                                     */
+/* ================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .ivr-letter {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+    transition: none;
+  }
+  .ivr-split-char {
+    transform: none;
+    transition: none;
+  }
+  .ivr-split-char.is-visible {
+    transform: none;
+  }
+  .ivr-scroll-section__content {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+  .ivr-loader,
+  .ivr-prologue {
+    display: none;
+  }
+}

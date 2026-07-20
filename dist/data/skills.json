@@ -1,0 +1,6 @@
+{
+  "Languages": ["Python", "Java", "SQL", "HTML"],
+  "ML & Data": ["Scikit-learn", "Pandas", "Matplotlib", "NLP", "Hugging Face Transformers", "Deep Learning"],
+  "Frameworks & Deployment": ["Flask", "Streamlit"],
+  "Core Concepts": ["Data Structures & Algorithms", "Object-Oriented Programming"]
+}
