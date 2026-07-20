@@ -1,3 +1,5 @@
+node_modules
+dist
 
 # Hero background video (large file, replace with your own)
 /public/video/
