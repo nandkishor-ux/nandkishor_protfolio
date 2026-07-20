@@ -40,7 +40,7 @@ export default function Particles({ count = 800, mouse, progress }) {
   return (
     <instancedMesh ref={mesh} args={[null, null, count]}>
       <sphereGeometry args={[1, 6, 6]} />
-      <meshBasicMaterial color="#C084FC" transparent opacity={0.2} />
+      <meshBasicMaterial color="#67F28A" transparent opacity={0.15} />
     </instancedMesh>
   );
 }

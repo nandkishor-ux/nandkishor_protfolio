@@ -47,7 +47,7 @@ export default function Scene3D({ progress, mouse, isMobile }) {
           powerPreference: "high-performance",
         }}
         camera={{ position: [0, 0, 8], fov: 45, near: 0.1, far: 50 }}
-        style={{ background: "#07090c" }}
+        style={{ background: "#050505" }}
       >
         <AdaptiveDpr pixelated />
         <AdaptiveEvents />

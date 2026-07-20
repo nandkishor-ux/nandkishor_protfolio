@@ -1,18 +1,23 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 
+function isTouchDevice() {
+  return "ontouchstart" in window || navigator.maxTouchPoints > 0;
+}
+
 export default function CustomCursor() {
   const [pos, setPos] = useState({ x: -100, y: -100 });
   const [hovering, setHovering] = useState(false);
   const ringRef = useRef();
   const raf = useRef();
   const ringPos = useRef({ x: -100, y: -100 });
+  const touch = isTouchDevice();
 
   const handleMouse = useCallback((e) => {
     setPos({ x: e.clientX, y: e.clientY });
   }, []);
 
   useEffect(() => {
-    document.body.style.cursor = "none";
+    if (touch) return;
 
     function animate() {
       const rp = ringPos.current;
@@ -38,7 +43,6 @@ export default function CustomCursor() {
     });
 
     return () => {
-      document.body.style.cursor = "";
       cancelAnimationFrame(raf.current);
       window.removeEventListener("mousemove", handleMouse);
       interactive.forEach((el) => {
@@ -46,7 +50,9 @@ export default function CustomCursor() {
         el.removeEventListener("mouseleave", removeHover);
       });
     };
-  }, [pos.x, pos.y]);
+  }, [pos.x, pos.y, touch]);
+
+  if (touch) return null;
 
   return (
     <>
