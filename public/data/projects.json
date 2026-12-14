@@ -1,15 +1,81 @@
 [
   {
+    "id": "neuroroute",
+    "title": "NeuroRoute — Adaptive LLM Inference Router",
+    "featured": true,
+    "summary": "An adaptive inference architecture that routes each query across model tiers and applies verification/escalation based on query risk and confidence.",
+    "detail": "The committed 60-question benchmark reports 96.7% (58/60) end-to-end answer accuracy, compared with 95.0% for the fixed-heavy baseline. The repository separately reports 98.7% ± 1.4% five-fold CV accuracy for the router classifier; this is not end-to-end answer accuracy. Benchmark data is a small synthetic-handbook evaluation with heuristic scoring.",
+    "tags": [
+      "Python",
+      "FastAPI",
+      "scikit-learn",
+      "LLM Routing",
+      "RAG",
+      "React"
+    ],
+    "metrics": [
+      "60-question benchmark: 96.7% end-to-end",
+      "Router classifier CV: 98.7% ± 1.4%",
+      "Cost/latency trade-offs documented"
+    ],
+    "repo": "nandkishor-ux/NeuroRoute-Self-Optimizing-AI-Inference-Architecture",
+    "links": {
+      "demo": "https://neuro-route-self-optimizing-ai-inference-architectur-ocvmixij5.vercel.app",
+      "github": "https://github.com/nandkishor-ux/NeuroRoute-Self-Optimizing-AI-Inference-Architecture"
+    }
+  },
+  {
+    "id": "legal-document-assistant",
+    "title": "RTI Legal Document Assistant",
+    "featured": true,
+    "summary": "A Corrective RAG and GraphRAG prototype for questions about India's Central and Delhi RTI Acts and related case law, with clause-level citations and verification.",
+    "detail": "Uses parent-child legal chunking, hybrid vector/BM25 retrieval, cross-encoder reranking, case-law graph expansion, and answer verification. The committed 15-question evaluation summary reports overall raw answer relevancy of 0.7796; 11 questions answered, 2 correct refusals, and 2 over-cautious refusals. Aggregate faithfulness/context precision/context recall are not available in that snapshot.",
+    "tags": [
+      "Python",
+      "Qdrant",
+      "Hybrid Retrieval",
+      "GraphRAG",
+      "RAGAS",
+      "Streamlit"
+    ],
+    "metrics": [
+      "15-question evaluation",
+      "Answer relevancy: 0.7796",
+      "OCR + citation-grounded retrieval"
+    ],
+    "repo": "nandkishor-ux/legal-Document-Assistant",
+    "links": {
+      "demo": "https://legal-document-assistant-w9g5xdvzrzx8qfd7prej7c.streamlit.app/",
+      "github": "https://github.com/nandkishor-ux/legal-Document-Assistant"
+    }
+  },
+  {
     "id": "smart-email-reply",
     "title": "Smart Email Reply Generator",
-    "featured": true,
-    "summary": "End-to-end NLP pipeline that classifies email intent across categories and generates contextual replies. Uses DistilBERT for intent classification and a template-based system for reply generation.",
-    "detail": "Benchmarked generative models (T5, Flan-T5) against a template-based approach, selecting the template system after empirical testing showed more reliable output. Deployed as a live Streamlit web app on Hugging Face Spaces.",
-    "tags": ["NLP", "DistilBERT", "Streamlit", "HuggingFace", "Python"],
-    "metrics": ["Intent classification", "Template-based reply gen", "Streamlit deployment"],
-    "images": ["/images/email-1.jpg", "/images/email-2.jpg"],
+    "featured": false,
+    "summary": "Streamlit email assistant combining keyword-based intent detection, pretrained DistilBERT positive/negative sentiment analysis, and template-based reply suggestions.",
+    "detail": "The live app uses an ordered keyword matcher for seven intent labels (plus a general fallback), a pretrained SST-2 DistilBERT sentiment pipeline, and fixed short/formal/detailed response templates. It does not use a fine-tuned DistilBERT intent classifier.",
+    "tags": [
+      "Python",
+      "NLP",
+      "DistilBERT Sentiment",
+      "Streamlit",
+      "Rule-based NLP"
+    ],
+    "metrics": [
+      "7 keyword-based intent labels",
+      "Pretrained sentiment pipeline",
+      "Template-based reply generation"
+    ],
+    "images": [
+      "/images/email-1.jpg",
+      "/images/email-2.jpg"
+    ],
     "repo": "nandkishor-ux/smart-email-reply",
-    "links": { "demo": "", "github": "https://github.com/nandkishor-ux/smart-email-reply" }
+    "links": {
+      "demo": "",
+      "github": "https://github.com/nandkishor-ux/smart-email-reply"
+    }
   },
   {
     "id": "student-performance",
@@ -17,10 +83,22 @@
     "featured": false,
     "summary": "ML Regression model predicting student math scores using Random Forest on a Kaggle dataset. Features full EDA, categorical encoding, and feature importance analysis.",
     "detail": "Encoded categorical features (gender, parental education, lunch, test prep) and used reading & writing scores as key predictors with an R² score of 0.85.",
-    "tags": ["Scikit-learn", "Random Forest", "EDA", "Python"],
-    "metrics": ["R² score of 0.85", "MAE of 4.70 marks", "Kaggle dataset"],
+    "tags": [
+      "Scikit-learn",
+      "Random Forest",
+      "EDA",
+      "Python"
+    ],
+    "metrics": [
+      "R² score of 0.85",
+      "MAE of 4.70 marks",
+      "Kaggle dataset"
+    ],
     "repo": "nandkishor-ux/Student_perfomance_prediction",
-    "links": { "demo": "", "github": "https://github.com/nandkishor-ux/Student_perfomance_prediction" }
+    "links": {
+      "demo": "",
+      "github": "https://github.com/nandkishor-ux/Student_perfomance_prediction"
+    }
   },
   {
     "id": "heart-disease-risk",
@@ -28,10 +106,22 @@
     "featured": false,
     "summary": "End-to-end ML web app predicting heart disease risk using Random Forest with Flask deployment. Achieves 85%+ accuracy on the UCI Cleveland dataset.",
     "detail": "Optimized a Random Forest classifier using GridSearchCV, outperforming Logistic Regression and Gradient Boosting. Evaluated using AUC-ROC (0.8674) and classification metrics. Deployed as a Flask web app.",
-    "tags": ["Scikit-learn", "Random Forest", "Flask", "Healthcare ML"],
-    "metrics": ["85%+ accuracy", "AUC-ROC: 0.8674", "Flask web app"],
+    "tags": [
+      "Scikit-learn",
+      "Random Forest",
+      "Flask",
+      "Healthcare ML"
+    ],
+    "metrics": [
+      "85%+ accuracy",
+      "AUC-ROC: 0.8674",
+      "Flask web app"
+    ],
     "repo": "nandkishor-ux/Heart_disease_risk_prediction",
-    "links": { "demo": "", "github": "https://github.com/nandkishor-ux/Heart_disease_risk_prediction" }
+    "links": {
+      "demo": "",
+      "github": "https://github.com/nandkishor-ux/Heart_disease_risk_prediction"
+    }
   },
   {
     "id": "house-price-prediction",
@@ -39,10 +129,22 @@
     "featured": false,
     "summary": "A regression model that predicts house prices based on property features like area, bedrooms, location, and other attributes. Built with Scikit-learn and evaluated on real estate data.",
     "detail": "Feature-engineered categorical and numerical attributes, trained multiple regression models, and selected the best performer through cross-validation. Visualized feature correlations and price distributions.",
-    "tags": ["Scikit-learn", "Regression", "EDA", "Python"],
-    "metrics": ["Multiple regression models", "Cross-validation", "Feature correlation"],
+    "tags": [
+      "Scikit-learn",
+      "Regression",
+      "EDA",
+      "Python"
+    ],
+    "metrics": [
+      "Multiple regression models",
+      "Cross-validation",
+      "Feature correlation"
+    ],
     "repo": "nandkishor-ux/house-price-prediciton",
-    "links": { "demo": "", "github": "https://github.com/nandkishor-ux/house-price-prediciton" }
+    "links": {
+      "demo": "",
+      "github": "https://github.com/nandkishor-ux/house-price-prediciton"
+    }
   },
   {
     "id": "library-management",
@@ -50,9 +152,21 @@
     "featured": false,
     "summary": "A console-based library management application built in Java using OOP principles and data structures. Manages book inventory, member records, and borrowing workflows.",
     "detail": "Implements core data structures (arrays, lists, maps) for book and member management. Features include add/remove books, issue/return tracking, and search by title or author — all through a clean console interface.",
-    "tags": ["Java", "OOP", "Data Structures", "Console App"],
-    "metrics": ["Book inventory management", "Issue/return tracking", "OOP design"],
+    "tags": [
+      "Java",
+      "OOP",
+      "Data Structures",
+      "Console App"
+    ],
+    "metrics": [
+      "Book inventory management",
+      "Issue/return tracking",
+      "OOP design"
+    ],
     "repo": "nandkishor-ux/library-management-system",
-    "links": { "demo": "", "github": "https://github.com/nandkishor-ux/library-management-system" }
+    "links": {
+      "demo": "",
+      "github": "https://github.com/nandkishor-ux/library-management-system"
+    }
   }
 ]
