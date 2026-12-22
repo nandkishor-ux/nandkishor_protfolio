@@ -1,29 +1,13 @@
-const memoryCache = {};
+const pending = new Map();
 
 export function fetchWithCache(url) {
-  if (memoryCache[url]) {
-    return Promise.resolve(memoryCache[url]);
+  if (!pending.has(url)) {
+    pending.set(url, fetch(url, { cache: "no-cache" })
+      .then((response) => {
+        if (!response.ok) throw new Error(`Failed to fetch ${url}`);
+        return response.json();
+      })
+      .catch((error) => { pending.delete(url); throw error; }));
   }
-
-  const cached = sessionStorage.getItem(url);
-  if (cached) {
-    try {
-      const data = JSON.parse(cached);
-      memoryCache[url] = data;
-      return Promise.resolve(data);
-    } catch {}
-  }
-
-  return fetch(url)
-    .then((r) => {
-      if (!r.ok) throw new Error(`Failed to fetch ${url}`);
-      return r.json();
-    })
-    .then((data) => {
-      memoryCache[url] = data;
-      try {
-        sessionStorage.setItem(url, JSON.stringify(data));
-      } catch {}
-      return data;
-    });
+  return pending.get(url);
 }

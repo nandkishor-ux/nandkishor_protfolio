@@ -8,7 +8,7 @@ export default function TiltCard({ children, className = "", as: Tag = "div", ..
   const ref = useRef();
 
   const handleMove = useCallback((e) => {
-    if (isTouchDevice()) return;
+    if (isTouchDevice() || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const el = ref.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -26,6 +26,7 @@ export default function TiltCard({ children, className = "", as: Tag = "div", ..
   }, []);
 
   const handleTouch = useCallback(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const el = ref.current;
     if (!el) return;
     el.style.transform = "perspective(800px) scale3d(0.98,0.98,0.98)";

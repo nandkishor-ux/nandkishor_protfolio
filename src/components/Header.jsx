@@ -3,14 +3,14 @@ import { useTheme } from "../context/ThemeContext";
 import { useScrollSpy } from "../hooks/useScrollSpy";
 
 const NAV_ITEMS = [
-  { href: "/?section=about", label: "About" },
-  { href: "/?section=skills", label: "Skills" },
-  { href: "/?section=projects", label: "Projects" },
-  { href: "/?section=resume", label: "Resume" },
-  { href: "/?section=contact", label: "Contact" },
+  { href: "#projects", label: "Projects" },
+  { href: "#about", label: "About" },
+  { href: "#skills", label: "Skills" },
+  { href: "#resume", label: "Resume" },
+  { href: "#contact", label: "Contact" },
 ];
 
-const SECTION_IDS = ["about", "skills", "projects", "resume", "contact"];
+const SECTION_IDS = ["projects", "about", "skills", "resume", "contact"];
 
 export default function Header() {
   const { theme, toggleTheme } = useTheme();
@@ -30,20 +30,12 @@ export default function Header() {
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    const onKey = (e) => { if (e.key === "Escape") setMobileOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", onKey); };
   }, [mobileOpen]);
 
-  function handleNavClick(e, href) {
-    if (href.startsWith("#")) {
-      e.preventDefault();
-      const target = document.querySelector(href);
-      if (!target) return;
-      const headerH = 72;
-      const pos = target.getBoundingClientRect().top + window.scrollY - headerH - 16;
-      window.scrollTo({ top: pos, behavior: "smooth" });
-      setMobileOpen(false);
-    }
-  }
+  function handleNavClick() { setMobileOpen(false); }
 
   return (
     <header className={`site-header${scrolled ? " is-scrolled" : ""}`} role="banner">
@@ -58,7 +50,7 @@ export default function Header() {
               key={item.href}
               href={item.href}
               aria-current={activeId === item.href.slice(1) ? "page" : undefined}
-              onClick={(e) => handleNavClick(e, item.href)}
+              onClick={handleNavClick}
             >
               {item.label}
             </a>
@@ -86,7 +78,7 @@ export default function Header() {
             )}
           </button>
 
-          <a className="btn btn--ghost btn--sm" href="/resume/Nand_Kishor_Kumar_Resume.pdf" target="_blank" download>
+          <a className="btn btn--ghost btn--sm" href="/resume/Nand_Kishor_Kumar_Resume.pdf" download>
             Resume
           </a>
 
@@ -115,7 +107,7 @@ export default function Header() {
             key={item.href}
             href={item.href}
             aria-current={activeId === item.href.slice(1) ? "page" : undefined}
-            onClick={(e) => handleNavClick(e, item.href)}
+            onClick={handleNavClick}
           >
             {item.label}
           </a>

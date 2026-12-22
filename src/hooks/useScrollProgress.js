@@ -1,39 +1,28 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 
 export default function useScrollProgress() {
   const [progress, setProgress] = useState(0);
-  const [section, setSection] = useState(0);
-  const raf = useRef();
-
   useEffect(() => {
+    let frame = 0;
     function update() {
-      const scrollY = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const p = docHeight > 0 ? Math.min(scrollY / docHeight, 1) : 0;
-      setProgress(p);
-      raf.current = requestAnimationFrame(update);
+      frame = 0;
+      const height = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(height > 0 ? Math.max(0, Math.min(window.scrollY / height, 1)) : 0);
     }
-    raf.current = requestAnimationFrame(update);
-    return () => cancelAnimationFrame(raf.current);
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    const observer = typeof ResizeObserver === "function" ? new ResizeObserver(schedule) : null;
+    observer?.observe(document.body);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      observer?.disconnect();
+    };
   }, []);
-
-  useEffect(() => {
-    const sections = document.querySelectorAll("section[id]");
-    if (!sections.length) return;
-    const obs = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            const idx = Array.from(sections).indexOf(entry.target);
-            if (idx >= 0) setSection(idx);
-          }
-        }
-      },
-      { rootMargin: "-40% 0px -40% 0px" }
-    );
-    sections.forEach((s) => obs.observe(s));
-    return () => obs.disconnect();
-  }, []);
-
-  return { progress, section };
+  return { progress };
 }

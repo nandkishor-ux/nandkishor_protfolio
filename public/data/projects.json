@@ -1,15 +1,124 @@
 [
   {
+    "id": "neuroroute",
+    "title": "NeuroRoute — Adaptive LLM Inference",
+    "featured": true,
+    "summary": "An adaptive inference router selects model tiers, retrieval, tools and independent verification based on query complexity and confidence.",
+    "detail": "In a controlled 60-question evaluation, NeuroRoute answered 58/60 (96.7%) versus 57/60 (95.0%) for fixed-heavy routing, with about 49% lower estimated token cost ($0.0182 vs $0.0356) and 43% lower mean latency (5.2 s vs 9.2 s). A separate complexity classifier achieved 98.7% ± 1.4% in five-fold cross-validation. Estimates depend on notional token prices; results are not production guarantees.",
+    "tags": [
+      "Python",
+      "FastAPI",
+      "LLM Routing",
+      "RAG",
+      "React"
+    ],
+    "metrics": [
+      "96.7% accuracy (58/60)",
+      "49% lower estimated cost",
+      "43% lower mean latency"
+    ],
+    "repo": "nandkishor-ux/NeuroRoute-Self-Optimizing-AI-Inference-Architecture",
+    "links": {
+      "demo": "https://neuro-route-self-optimizing-ai-inference-architectur-ocvmixij5.vercel.app",
+      "github": "https://github.com/nandkishor-ux/NeuroRoute-Self-Optimizing-AI-Inference-Architecture"
+    }
+  },
+  {
+    "id": "legal-rag",
+    "title": "Legal Document Assistant — Corrective RAG + GraphRAG",
+    "featured": false,
+    "summary": "A legal document assistant using clause-aware hybrid retrieval, reranking, case-law citation graphs and claim verification.",
+    "detail": "Diagnosed OCR and retrieval failures; the correct-answer count improved from 7/15 to 11/15 on the project evaluation. Two out-of-corpus questions were correctly refused in both evaluations. A research prototype, not legal advice.",
+    "tags": [
+      "Qdrant",
+      "BM25",
+      "GraphRAG",
+      "Cross-encoder",
+      "Streamlit"
+    ],
+    "metrics": [
+      "7/15 → 11/15 correct",
+      "Hybrid retrieval",
+      "Claim verification"
+    ],
+    "repo": "nandkishor-ux/legal-Document-Assistant",
+    "links": {
+      "demo": "https://legal-document-assistant-w9g5xdvzrzx8qfd7prej7c.streamlit.app/",
+      "github": "https://github.com/nandkishor-ux/legal-Document-Assistant"
+    }
+  },
+  {
+    "id": "netguard",
+    "title": "NetGuard AI — Network Security Forecasting",
+    "featured": false,
+    "summary": "A temporal machine-learning prototype for network attack forecasting and anomaly detection, with a full-stack security dashboard.",
+    "detail": "Combines model-driven forecasting and anomaly detection with dashboard visualizations for exploring network security patterns. See the repository for evaluation details and limitations.",
+    "tags": [
+      "Python",
+      "Temporal ML",
+      "Anomaly Detection",
+      "Dashboard"
+    ],
+    "metrics": [
+      "Forecasting",
+      "Anomaly detection",
+      "Full-stack dashboard"
+    ],
+    "repo": "nandkishor-ux/AI-powered-network-security-forecast-system",
+    "links": {
+      "demo": "",
+      "github": "https://github.com/nandkishor-ux/AI-powered-network-security-forecast-system"
+    }
+  },
+  {
+    "id": "personnel-welfare",
+    "title": "Predictive Personnel Stress & Welfare",
+    "featured": false,
+    "summary": "Explainable ML prototype exploring stress and welfare indicators with leakage checks and model comparison.",
+    "detail": "Evaluated on proxy data; not validated for real personnel decisions or clinical use. Designed to explore model interpretability and rigorous evaluation.",
+    "tags": [
+      "Python",
+      "Explainable ML",
+      "Feature Engineering"
+    ],
+    "metrics": [
+      "Leakage checks",
+      "Model comparison",
+      "Proxy-data evaluation"
+    ],
+    "repo": "nandkishor-ux/AI-Based-Predictive-Personnel-Stress-and-Welfare-Monitoring-System",
+    "links": {
+      "demo": "",
+      "github": "https://github.com/nandkishor-ux/AI-Based-Predictive-Personnel-Stress-and-Welfare-Monitoring-System"
+    }
+  },
+  {
     "id": "smart-email-reply",
     "title": "Smart Email Reply Generator",
-    "featured": true,
-    "summary": "End-to-end NLP pipeline that classifies email intent across categories and generates contextual replies. Uses DistilBERT for intent classification and a template-based system for reply generation.",
-    "detail": "Benchmarked generative models (T5, Flan-T5) against a template-based approach, selecting the template system after empirical testing showed more reliable output. Deployed as a live Streamlit web app on Hugging Face Spaces.",
-    "tags": ["NLP", "DistilBERT", "Streamlit", "HuggingFace", "Python"],
-    "metrics": ["Intent classification", "Template-based reply gen", "Streamlit deployment"],
-    "images": ["/images/email-1.jpg", "/images/email-2.jpg"],
+    "featured": false,
+    "summary": "An email assistant combines rule-based intent classification, DistilBERT sentiment analysis and context-aware reply templates.",
+    "detail": "Compared generative models and a template-based approach in the project, then deployed the template-based reply assistant as a Streamlit demo on Hugging Face Spaces. Review all suggestions before sending.",
+    "tags": [
+      "NLP",
+      "DistilBERT",
+      "Streamlit",
+      "HuggingFace",
+      "Python"
+    ],
+    "metrics": [
+      "Intent classification",
+      "Template-based reply gen",
+      "Streamlit deployment"
+    ],
+    "images": [
+      "/images/email-1.jpg",
+      "/images/email-2.jpg"
+    ],
     "repo": "nandkishor-ux/smart-email-reply",
-    "links": { "demo": "", "github": "https://github.com/nandkishor-ux/smart-email-reply" }
+    "links": {
+      "demo": "https://huggingface.co/spaces/nandkishor-ux/smart-email-reply",
+      "github": "https://github.com/nandkishor-ux/smart-email-reply"
+    }
   },
   {
     "id": "student-performance",
@@ -17,21 +126,45 @@
     "featured": false,
     "summary": "ML Regression model predicting student math scores using Random Forest on a Kaggle dataset. Features full EDA, categorical encoding, and feature importance analysis.",
     "detail": "Encoded categorical features (gender, parental education, lunch, test prep) and used reading & writing scores as key predictors with an R² score of 0.85.",
-    "tags": ["Scikit-learn", "Random Forest", "EDA", "Python"],
-    "metrics": ["R² score of 0.85", "MAE of 4.70 marks", "Kaggle dataset"],
+    "tags": [
+      "Scikit-learn",
+      "Random Forest",
+      "EDA",
+      "Python"
+    ],
+    "metrics": [
+      "R² score of 0.85",
+      "MAE of 4.70 marks",
+      "Kaggle dataset"
+    ],
     "repo": "nandkishor-ux/Student_perfomance_prediction",
-    "links": { "demo": "", "github": "https://github.com/nandkishor-ux/Student_perfomance_prediction" }
+    "links": {
+      "demo": "",
+      "github": "https://github.com/nandkishor-ux/Student_perfomance_prediction"
+    }
   },
   {
     "id": "heart-disease-risk",
     "title": "Heart Disease Risk Prediction",
     "featured": false,
-    "summary": "End-to-end ML web app predicting heart disease risk using Random Forest with Flask deployment. Achieves 85%+ accuracy on the UCI Cleveland dataset.",
-    "detail": "Optimized a Random Forest classifier using GridSearchCV, outperforming Logistic Regression and Gradient Boosting. Evaluated using AUC-ROC (0.8674) and classification metrics. Deployed as a Flask web app.",
-    "tags": ["Scikit-learn", "Random Forest", "Flask", "Healthcare ML"],
-    "metrics": ["85%+ accuracy", "AUC-ROC: 0.8674", "Flask web app"],
+    "summary": "Educational Random Forest classifier comparing heart disease classification methods with a Streamlit demo. Not a clinical diagnostic tool.",
+    "detail": "Compared Logistic Regression, Random Forest and Gradient Boosting, with project AUC-ROC of 0.8674. These results are not clinical validation.",
+    "tags": [
+      "Scikit-learn",
+      "Random Forest",
+      "Streamlit",
+      "Healthcare ML"
+    ],
+    "metrics": [
+      "AUC-ROC: 0.8674 (project evaluation)",
+      "Classifier comparison",
+      "Streamlit demo"
+    ],
     "repo": "nandkishor-ux/Heart_disease_risk_prediction",
-    "links": { "demo": "", "github": "https://github.com/nandkishor-ux/Heart_disease_risk_prediction" }
+    "links": {
+      "demo": "https://heartdiseaseriskprediction-9mpmujhswlo2wkmusbrkapp.streamlit.app/",
+      "github": "https://github.com/nandkishor-ux/Heart_disease_risk_prediction"
+    }
   },
   {
     "id": "house-price-prediction",
@@ -39,20 +172,44 @@
     "featured": false,
     "summary": "A regression model that predicts house prices based on property features like area, bedrooms, location, and other attributes. Built with Scikit-learn and evaluated on real estate data.",
     "detail": "Feature-engineered categorical and numerical attributes, trained multiple regression models, and selected the best performer through cross-validation. Visualized feature correlations and price distributions.",
-    "tags": ["Scikit-learn", "Regression", "EDA", "Python"],
-    "metrics": ["Multiple regression models", "Cross-validation", "Feature correlation"],
+    "tags": [
+      "Scikit-learn",
+      "Regression",
+      "EDA",
+      "Python"
+    ],
+    "metrics": [
+      "Multiple regression models",
+      "Cross-validation",
+      "Feature correlation"
+    ],
     "repo": "nandkishor-ux/house-price-prediciton",
-    "links": { "demo": "", "github": "https://github.com/nandkishor-ux/house-price-prediciton" }
+    "links": {
+      "demo": "",
+      "github": "https://github.com/nandkishor-ux/house-price-prediciton"
+    }
   },
   {
     "id": "library-management",
     "title": "Library Management System",
     "featured": false,
-    "summary": "A console-based library management application built in Java using OOP principles and data structures. Manages book inventory, member records, and borrowing workflows.",
-    "detail": "Implements core data structures (arrays, lists, maps) for book and member management. Features include add/remove books, issue/return tracking, and search by title or author — all through a clean console interface.",
-    "tags": ["Java", "OOP", "Data Structures", "Console App"],
-    "metrics": ["Book inventory management", "Issue/return tracking", "OOP design"],
+    "summary": "A Java console exercise in object-oriented programming, using an in-memory collection of books and sample student and teacher users.",
+    "detail": "Lists, borrows and returns sample books. No persistent database or production authentication.",
+    "tags": [
+      "Java",
+      "OOP",
+      "Data Structures",
+      "Console App"
+    ],
+    "metrics": [
+      "In-memory collection",
+      "Borrow and return",
+      "OOP design"
+    ],
     "repo": "nandkishor-ux/library-management-system",
-    "links": { "demo": "", "github": "https://github.com/nandkishor-ux/library-management-system" }
+    "links": {
+      "demo": "",
+      "github": "https://github.com/nandkishor-ux/library-management-system"
+    }
   }
 ]

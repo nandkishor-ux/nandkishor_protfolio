@@ -4,8 +4,8 @@ import TiltCard from "./TiltCard";
 const FACTS = [
   { label: "Education", value: "B.Tech CSE (AI/ML), IILM University — 2023–2027" },
   { label: "Location", value: "Greater Noida, India" },
-  { label: "Focus", value: "NLP, transformer-based models, applied ML" },
-  { label: "Looking for", value: "AI/ML &amp; Python dev internships" },
+  { label: "Focus", value: "LLM systems, RAG, applied ML & evaluation" },
+  { label: "Looking for", value: "Applied AI / ML internships & graduate roles" },
 ];
 
 export default function About() {
@@ -21,20 +21,14 @@ export default function About() {
             baseDelay={0.1}
             staggerDelay={0.06}
           >
-            Currently building applied ML &amp; NLP tools
+            Building AI systems beyond the notebook
           </SplitText>
         </div>
 
         <div className="about-grid mt-8">
           <div>
             <p style={{ marginBottom: "var(--space-4)" }}>
-              I&apos;m a B.Tech CSE (AI/ML) student at IILM University, focused on
-              classical supervised algorithms, neural networks, and
-              transformer-based language models. My recent work centers on
-              end-to-end NLP pipelines — from raw data to a deployed,
-              interactive application — and I&apos;m looking for AI/ML or Python
-              development internships where I can keep shipping that kind of
-              work.
+              I&apos;m a B.Tech CSE (AI/ML) student at IILM University. I build practical AI systems: adaptive inference, document retrieval, model evaluation, and deployed applications. My recent work includes NeuroRoute, a complexity-aware LLM router, and a corrective RAG + GraphRAG legal document assistant. I enjoy measuring results, diagnosing failures and improving the system.
             </p>
             <p>
               As a Core Member of the Innovation &amp; Incubation Council (IIC) at
@@ -47,10 +41,7 @@ export default function About() {
             {FACTS.map((fact) => (
               <TiltCard className="about-fact" key={fact.label}>
                 <span className="about-fact__label">{fact.label}</span>
-                <span
-                  className="about-fact__value"
-                  dangerouslySetInnerHTML={{ __html: fact.value }}
-                />
+                <span className="about-fact__value">{fact.value}</span>
               </TiltCard>
             ))}
           </div>

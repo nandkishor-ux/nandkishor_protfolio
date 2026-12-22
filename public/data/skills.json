@@ -1,6 +1,32 @@
 {
-  "Languages": ["Python", "Java", "SQL", "HTML"],
-  "ML & Data": ["Scikit-learn", "Pandas", "Matplotlib", "NLP", "Hugging Face Transformers", "Deep Learning"],
-  "Frameworks & Deployment": ["Flask", "Streamlit"],
-  "Core Concepts": ["Data Structures & Algorithms", "Object-Oriented Programming"]
+  "AI engineering": [
+    "LLM orchestration",
+    "Agentic RAG",
+    "GraphRAG",
+    "Hybrid retrieval",
+    "Reranking",
+    "Model evaluation"
+  ],
+  "Languages & data": [
+    "Python",
+    "SQL",
+    "Java",
+    "Pandas",
+    "NumPy"
+  ],
+  "ML & NLP": [
+    "scikit-learn",
+    "Hugging Face Transformers",
+    "Deep Learning",
+    "NLTK",
+    "Qdrant"
+  ],
+  "API & deployment": [
+    "FastAPI",
+    "Flask",
+    "Streamlit",
+    "Docker",
+    "React",
+    "Git"
+  ]
 }

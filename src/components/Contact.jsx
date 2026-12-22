@@ -38,9 +38,9 @@ const CONTACT_LINKS = [
     ),
   },
   {
-    href: "https://www.linkedin.com/in/nandkishor",
+    href: "https://www.linkedin.com/in/nandkishorkr/",
     label: "LinkedIn",
-    value: "nandkishor",
+    value: "nandkishorkr",
     external: true,
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -51,9 +51,9 @@ const CONTACT_LINKS = [
     ),
   },
   {
-    href: "https://maps.google.com/?q=Migsun+Vilasa+Eta2+Greater+Noida",
+    href: "https://maps.google.com/?q=Greater+Noida+India",
     label: "Location",
-    value: "Greater Noida, 201310",
+    value: "Greater Noida, India",
     external: true,
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -109,7 +109,7 @@ export default function Contact() {
 
     setStatus("Opening your email client…");
     setStatusColor("var(--color-primary)");
-    form.reset();
+    
   }
 
   return (
@@ -127,7 +127,7 @@ export default function Contact() {
             Let&apos;s talk
           </SplitText>
           <p className="section__intro">
-            Open to internship conversations, collaborations, or just a chat about NLP.
+            Open to Applied AI, GenAI and ML internships, graduate roles, and technical collaborations.
           </p>
         </div>
 
@@ -154,6 +154,7 @@ export default function Contact() {
           </div>
 
           <form id="contact-form" className="reveal" ref={formRef} onSubmit={handleSubmit} noValidate>
+            <p className="section__intro">This form opens your own email client. It does not send or store your message.</p>
             <div className="form-field">
               <label htmlFor="name">Name</label>
               <input type="text" id="name" name="name" autoComplete="name" placeholder="Your name" aria-describedby="name-error" />
@@ -188,7 +189,7 @@ export default function Contact() {
               </span>
             </div>
             <button type="submit" className="btn btn--primary">
-              Send Message
+              Open email draft
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="22" y1="2" x2="11" y2="13" />
                 <polygon points="22 2 15 22 11 13 2 9 22 2" />

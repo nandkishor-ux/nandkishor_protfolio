@@ -6,12 +6,13 @@ import TiltCard from "./TiltCard";
 
 export default function Skills() {
   const [groups, setGroups] = useState(null);
+  const [error, setError] = useState(false);
   const gridRef = useStaggerReveal();
 
   useEffect(() => {
     fetchWithCache("/data/skills.json")
       .then(setGroups)
-      .catch((err) => console.error("Could not load skills.json", err));
+      .catch(() => setError(true));
   }, []);
 
   return (
@@ -29,12 +30,12 @@ export default function Skills() {
             Tools I reach for
           </SplitText>
           <p className="section__intro">
-            A working stack across classical ML, deep learning, and lightweight deployment — kept small on purpose so every tool actually gets used.
+            The tools I use to build, evaluate and deploy AI systems, from retrieval and NLP to APIs and data.
           </p>
         </div>
 
         <div className="skills-groups stagger-children" ref={gridRef}>
-          {groups
+          {error ? <p role="status">Skills could not load. <a href="https://github.com/nandkishor-ux">Explore my GitHub projects.</a></p> : groups
             ? Object.entries(groups).map(([group, items]) => (
                 <TiltCard className="skills-group" key={group}>
                   <h3 className="skills-group__title">{group}</h3>
