@@ -6,6 +6,7 @@ import "./styles/layout.css";
 import "./styles/components.css";
 import "./styles/motion.css";
 import "./styles/animations.css";
+import "./styles/spatial.css";
 import App from "./App";
 
 createRoot(document.getElementById("root")).render(
