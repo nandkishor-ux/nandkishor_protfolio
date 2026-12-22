@@ -1,65 +1,22 @@
-import { useEffect, useState, useRef } from "react";
-
-function FadeUp({ children, delay = 0, duration = 1.2 }) {
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const t = setTimeout(() => setVisible(true), delay * 1000);
-    return () => clearTimeout(t);
-  }, [delay]);
-
-  return (
-    <div
-      style={{
-        opacity: visible ? 1 : 0,
-        transform: visible ? "translateY(0)" : "translateY(24px)",
-        transition: `opacity ${duration}s cubic-bezier(0.16,1,0.3,1), transform ${duration}s cubic-bezier(0.16,1,0.3,1)`,
-      }}
-    >
-      {children}
-    </div>
-  );
-}
-
-function Fade({ children, delay = 0 }) {
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const t = setTimeout(() => setVisible(true), delay * 1000);
-    return () => clearTimeout(t);
-  }, [delay]);
-
-  return (
-    <div
-      style={{
-        opacity: visible ? 1 : 0,
-        transition: "opacity 0.8s cubic-bezier(0.16,1,0.3,1)",
-      }}
-    >
-      {children}
-    </div>
-  );
-}
-
 export default function Hero() {
   return (
     <section className="hero" aria-label="Introduction">
       <div className="hero__glow" aria-hidden="true" />
       <div className="container hero__inner">
         <div className="hero__content">
-          <FadeUp delay={0.2}>
+          
             <h1 className="hero__name hero__name--gradient">
               Nand Kishor Kumar
             </h1>
-          </FadeUp>
+          
 
-          <FadeUp delay={0.8}>
+          
             <p className="hero__tagline">
-              AI/ML engineer in the making — building models, tools, and products that reason and reply.
+              Applied AI &amp; LLM engineering — building adaptive inference, agentic RAG, and evaluated machine learning systems.
             </p>
-          </FadeUp>
+          
 
-          <FadeUp delay={1.1}>
+          
             <div className="hero__cta">
               <a className="btn btn--primary" href="#projects">
                 View Projects
@@ -73,20 +30,20 @@ export default function Hero() {
                 Download Resume
               </a>
             </div>
-          </FadeUp>
+          
 
-          <Fade delay={1.4}>
+          
             <p className="hero__subline">
-              B.Tech CSE (AI/ML), IILM University · Class of 2027
+              B.Tech CSE (AI/ML), IILM University · Class of 2027 · Open to AI internships and graduate roles
             </p>
-          </Fade>
+          
         </div>
 
         <div className="hero__visual">
           <div className="hero__image-wrapper">
             <div className="hero__image-glow" aria-hidden="true" />
             <div className="hero__image-placeholder">
-              <img src="/images/profile.jpg" alt="Nand Kishor Kumar" />
+              <img src="/images/profile.jpg" alt="Nand Kishor Kumar" fetchPriority="high" decoding="async" />
             </div>
           </div>
           <div className="hero__scroll-indicator">

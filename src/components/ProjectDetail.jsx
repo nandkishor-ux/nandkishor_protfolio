@@ -4,6 +4,7 @@ import { fetchWithCache } from "../utils/dataCache";
 export default function ProjectDetail({ projectId, onBack }) {
   const [project, setProject] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
     fetchWithCache("/data/projects.json")
@@ -12,8 +13,13 @@ export default function ProjectDetail({ projectId, onBack }) {
         setProject(found || null);
         setLoading(false);
       })
-      .catch(() => setLoading(false));
+      .catch(() => { setError(true); setLoading(false); });
   }, [projectId]);
+
+  useEffect(() => {
+    if (!project) return;
+    document.title = `${project.title} | Nand Kishor Kumar`;
+  }, [project]);
 
   if (loading) {
     return (
@@ -32,7 +38,7 @@ export default function ProjectDetail({ projectId, onBack }) {
     return (
       <div className="detail-page">
         <div className="container" style={{ paddingTop: "6rem", textAlign: "center" }}>
-          <h1>Project not found</h1>
+          <h1>{error ? "Could not load project" : "Project not found"}</h1>
           <button className="btn btn--primary" onClick={onBack} style={{ marginTop: "2rem" }}>
             Back to portfolio
           </button>
@@ -76,6 +82,8 @@ export default function ProjectDetail({ projectId, onBack }) {
           <p className="detail__description">{project.summary}</p>
           <p className="detail__description">{project.detail}</p>
         </div>
+
+        {project.images?.length > 0 && <div className="project-detail-images">{project.images.map((src, index) => <img key={src} src={src} alt={`${project.title} screenshot ${index + 1}`} loading="lazy" decoding="async" />)}</div>}
 
         <div className="detail__meta">
           <div className="detail__section">

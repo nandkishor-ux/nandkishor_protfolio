@@ -17,19 +17,19 @@ A cinematic 3D developer portfolio built with React, Three.js, and Vite. Feature
 
 - **3D Scene** — GPU-instanced particles (400), floating wireframe shapes, bloom postprocessing, scroll-driven camera with parallax
 - **Hero** — Profile image with radial glow, morphing gradient name animation, staggered fade-up reveals
-- **Custom Cursor** — Dot + ring with hover scale on interactive elements
+- **Performance** — Immediate content, desktop-only lazy 3D scene, native cursor and reduced-motion support
 - **Tilt Cards** — 3D perspective rotate on mouse hover (projects, skills, about facts, contact links)
 - **Section Pages** — Standalone pages via `?section=` query param (About, Skills, Projects, Resume, Contact)
 - **Project Detail** — Standalone pages via `?project=` query param with full description, tags, links, screenshots
-- **Data Caching** — `sessionStorage` + in-memory cache for JSON data fetches
-- **Resume** — Embedded PDF viewer with download, summary cards with structured bullet lists
+- **Data Caching** — Deduplicated in-memory fetches with HTTP revalidation
+- **Resume** — On-page summary with direct PDF open and download
 - **Scroll Reveal** — Staggered entry animations for sections and cards
 - **Responsive** — Full mobile/tablet/desktop layout
 
 ## Getting Started
 
 ```bash
-npm install --legacy-peer-deps
+npm ci --legacy-peer-deps
 npm run dev
 ```
 
@@ -83,3 +83,7 @@ src/
 Auto-deploys to Vercel on push to `main`.
 
 Live: [https://protfoliome.vercel.app](https://protfoliome.vercel.app)
+
+## Checks
+
+`npm run build && node scripts/check-portfolio.mjs` validates the production build and project data. GitHub Actions runs these checks on changes.

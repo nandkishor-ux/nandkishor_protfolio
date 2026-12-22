@@ -743,3 +743,11 @@
 @media (max-width: 639px) { .hide-mobile { display: none !important; } }
 @media (min-width: 640px) and (max-width: 1023px) { .hide-tablet { display: none !important; } }
 @media (min-width: 1024px) { .hide-desktop { display: none !important; } }
+
+/* Recruiter-first project navigation and responsive details. */
+.project-more { margin-top: var(--space-8); display: flex; justify-content: center; }
+.project-detail-images { display: grid; gap: var(--space-4); margin-block: var(--space-6); }
+.project-detail-images img { width: 100%; height: auto; border-radius: var(--radius-lg); border: 1px solid var(--color-border); }
+.card__title a:hover { color: var(--color-primary); }
+@media (min-width: 768px) { .card--project.card--featured { max-width: none; } }
+@media (max-width: 767px) { .hero { min-height: auto; } .section { padding-block: 76px; } }

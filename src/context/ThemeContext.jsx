@@ -4,8 +4,10 @@ const ThemeContext = createContext(undefined);
 
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(() => {
-    const stored = localStorage.getItem("theme");
-    if (stored) return stored;
+    try {
+      const stored = localStorage.getItem("theme");
+      if (stored === "light" || stored === "dark") return stored;
+    } catch {}
     return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
   });
 
@@ -16,7 +18,7 @@ export function ThemeProvider({ children }) {
     } else {
       root.removeAttribute("data-theme");
     }
-    localStorage.setItem("theme", theme);
+    try { localStorage.setItem("theme", theme); } catch {}
   }, [theme]);
 
   const toggleTheme = useCallback(() => {

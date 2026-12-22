@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://protfoliome.vercel.app/sitemap.xml

@@ -5,21 +5,22 @@ const SUMMARY = [
   {
     label: "Achievements",
     items: [
+      "Presented research on multi-class skin disease detection at ICICCC 2026",
       "Bronze Medal, IIC Startup Contest (2023)",
-      "Supervised ML certification — DeepLearning.AI &amp; Stanford (Coursera, Nov 2025)",
+      "Supervised ML certification — DeepLearning.AI & Stanford (Coursera, Nov 2025)",
       "Tata GenAI Simulation (Forage)",
     ],
   },
   {
     label: "Leadership",
     items: [
-      "Core Member, Innovation &amp; Incubation Council (IIC) — planned and ran Ignite (technical) and Mosaic (cultural) fests",
+      "Core Member, Innovation & Incubation Council (IIC) — planned and ran Ignite (technical) and Mosaic (cultural) fests",
     ],
   },
   {
     label: "Certifications",
     items: [
-      "C, Python &amp; Java with OOP principles",
+      "C, Python & Java with OOP principles",
     ],
   },
 ];
@@ -27,7 +28,7 @@ const SUMMARY = [
 export default function Resume() {
   const summaryRef = useScrollReveal();
   const actionsRef = useScrollReveal();
-  const embedRef = useScrollReveal();
+
 
   return (
     <section id="resume" className="section" aria-labelledby="resume-heading">
@@ -44,7 +45,7 @@ export default function Resume() {
             The full picture
           </SplitText>
           <p className="section__intro">
-            On-page summary below, or grab the exact ATS-formatted PDF.
+            Explore my achievements and download the currently available resume PDF.
           </p>
         </div>
 
@@ -54,7 +55,7 @@ export default function Resume() {
               <span className="about-fact__label">{item.label}</span>
               <ul className="about-fact__list">
                 {item.items.map((i, idx) => (
-                  <li key={idx} className="about-fact__list-item" dangerouslySetInnerHTML={{ __html: i }} />
+                  <li key={idx} className="about-fact__list-item">{i}</li>
                 ))}
               </ul>
             </div>
@@ -80,14 +81,7 @@ export default function Resume() {
           </a>
         </div>
 
-        <div className="resume-embed-wrap reveal" ref={embedRef}>
-          <iframe
-            src="/resume/Nand_Kishor_Kumar_Resume.pdf"
-            title="Nand Kishor Kumar — Resume"
-            className="resume-embed"
-            loading="lazy"
-          />
-        </div>
+
       </div>
     </section>
   );

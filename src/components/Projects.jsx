@@ -1,141 +1,64 @@
 import { useState, useEffect } from "react";
-import { useStaggerReveal } from "../hooks/useStaggerReveal";
 import { fetchWithCache } from "../utils/dataCache";
 import SplitText from "./SplitText";
 import TiltCard from "./TiltCard";
 
-const ICONS = {
-  external: (
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-      <path d="M15 3h6v6" />
-      <path d="M10 14 21 3" />
-    </svg>
-  ),
-  code: (
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-      <path d="m16 18 6-6-6-6" />
-      <path d="m8 6-6 6 6 6" />
-    </svg>
-  ),
-};
-
 function ProjectCard({ project }) {
-  const linksHTML = (
-    <>
-      {project.links.demo && (
-        <a className="btn btn--secondary btn--sm" href={project.links.demo} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>
-          {ICONS.external}
-          Live Demo
-        </a>
-      )}
-      {project.links.github && (
-        <a className="btn btn--secondary btn--sm" href={project.links.github} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>
-          {ICONS.code}
-          GitHub
-        </a>
-      )}
-    </>
-  );
-
-  const tagsHTML = project.tags.map((t) => (
-    <span className={`tag${t === project.tags[0] && project.featured ? " tag--accent" : ""}`} key={t}>
-      {t}
-    </span>
-  ));
-
-  const metricsHTML = project.metrics.map((m) => <div className="card__metric" key={m}>{m}</div>);
-
-  if (project.featured) {
-    return (
-      <TiltCard
-      as="article"
-      className="card card--project card--featured"
-      onClick={() => window.open(`/?project=${project.id}`, "_blank", "noopener")}
-      style={{ cursor: "pointer" }}
-    >
-        <div className="card__body">
-          <header className="card__header">
-            <h3 className="card__title">{project.title}</h3>
-            <span className="badge badge--primary">Featured</span>
-          </header>
-          <p className="card__summary">{project.summary}</p>
-          {project.images && project.images[0] && (
-            <div className="card__image-section">
-              <img src={project.images[0]} alt={`${project.title} overview`} className="card__image" loading="lazy" />
-            </div>
-          )}
-          <p className="card__summary">{project.detail}</p>
-          {project.images && project.images[1] && (
-            <div className="card__image-section">
-              <img src={project.images[1]} alt={`${project.title} demo`} className="card__image" loading="lazy" />
-            </div>
-          )}
-          <div className="card__tags">{tagsHTML}</div>
-          <footer className="card__links">{linksHTML}</footer>
-        </div>
-      </TiltCard>
-    );
-  }
-
+  const detailUrl = `/?project=${encodeURIComponent(project.id)}`;
   return (
-    <TiltCard
-      as="article"
-      className="card card--project"
-      onClick={() => window.open(`/?project=${project.id}`, "_blank", "noopener")}
-      style={{ cursor: "pointer" }}
-    >
+    <TiltCard as="article" className={`card card--project${project.featured ? " card--featured" : ""}`}>
       <header className="card__header">
-        <h3 className="card__title">{project.title}</h3>
+        <h3 className="card__title"><a href={detailUrl}>{project.title}</a></h3>
+        {project.featured && <span className="badge badge--primary">Featured</span>}
       </header>
       <p className="card__summary">{project.summary}</p>
-      <div className="card__metrics">{metricsHTML}</div>
-      <div className="card__tags">{tagsHTML}</div>
-      <footer className="card__links">{linksHTML}</footer>
+      <div className="card__metrics">
+        {project.metrics.map((metric) => <div className="card__metric" key={metric}>{metric}</div>)}
+      </div>
+      <div className="card__tags">
+        {project.tags.map((tag) => <span className="tag" key={tag}>{tag}</span>)}
+      </div>
+      <footer className="card__links">
+        <a className="btn btn--primary btn--sm" href={detailUrl}>Case study</a>
+        {project.links.demo && <a className="btn btn--secondary btn--sm" href={project.links.demo} target="_blank" rel="noopener noreferrer">Live demo</a>}
+        <a className="btn btn--secondary btn--sm" href={project.links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+      </footer>
     </TiltCard>
   );
 }
 
 export default function Projects({ limit }) {
   const [projects, setProjects] = useState(null);
-  const gridRef = useStaggerReveal();
+  const [error, setError] = useState(false);
+  const [retry, setRetry] = useState(0);
 
   useEffect(() => {
+    let active = true;
     fetchWithCache("/data/projects.json")
-      .then(setProjects)
-      .catch((err) => console.error("Could not load projects.json", err));
-  }, []);
+      .then(data => { if (active) { setProjects(data); setError(false); } })
+      .catch(() => { if (active) setError(true); });
+    return () => { active = false; };
+  }, [retry]);
 
   return (
     <section id="projects" className="section" aria-labelledby="projects-heading">
       <div className="container">
         <div className="section-header">
           <span className="section__eyebrow">Projects</span>
-          <SplitText
-            as="h2"
-            id="projects-heading"
-            className="section__heading"
-            baseDelay={0.1}
-            staggerDelay={0.06}
-          >
-            Selected work
-          </SplitText>
-          <p className="section__intro">
-            ML, NLP, and software projects that show the range from notebooks to deployed applications.
-          </p>
+          <SplitText as="h2" id="projects-heading" className="section__heading">Selected engineering work</SplitText>
+          <p className="section__intro">Adaptive LLM inference, retrieval-augmented generation, and machine learning systems with reproducible evaluations.</p>
         </div>
-
-        <div className="projects-grid stagger-children" ref={gridRef}>
+        {error ? <div role="status">
+          <p>Projects could not load. <a href="https://github.com/nandkishor-ux">Browse my GitHub instead</a>.</p>
+          <button className="btn btn--secondary" onClick={() => { setError(false); setRetry(n => n + 1); }}>Retry</button>
+        </div> : <div className="projects-grid" aria-busy={!projects}>
           {projects
-            ? projects.slice(0, limit || projects.length).map((project) => <ProjectCard project={project} key={project.id} />)
-            : Array.from({ length: 3 }).map((_, i) => (
-                <div className="card" key={i}>
-                  <div className="skeleton skeleton--heading" />
-                  <div className="skeleton skeleton--text" />
-                  <div className="skeleton skeleton--text" style={{ width: "80%" }} />
-                </div>
-              ))}
-        </div>
+            ? projects.slice(0, limit || projects.length).map(project => <ProjectCard key={project.id} project={project} />)
+            : Array.from({ length: 3 }).map((_, i) => <div className="card" key={i} aria-hidden="true"><div className="skeleton skeleton--heading"/><div className="skeleton skeleton--text"/></div>)}
+        </div>}
+        {projects && limit && projects.length > limit && <div className="project-more">
+          <a href="/?section=projects" className="btn btn--secondary">View all {projects.length} projects</a>
+        </div>}
       </div>
     </section>
   );
