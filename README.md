@@ -1,6 +1,6 @@
 # Nand Kishor Kumar — Portfolio
 
-A cinematic 3D developer portfolio built with React, Three.js, and Vite. Features a scroll-driven 3D scene, custom cursor, tilt cards, project detail pages, and a dark mint-green aesthetic.
+A spatial AI-engineering portfolio built with React, Three.js and Vite. The original miniature NK AI Lab guides visitors through six scroll-driven chapters with a procedural 3D robot and laboratory stations, a warm teal-and-amber palette, and accessible project case studies.
 
 ## Tech Stack
 
@@ -15,9 +15,9 @@ A cinematic 3D developer portfolio built with React, Three.js, and Vite. Feature
 
 ## Features
 
-- **3D Scene** — GPU-instanced particles (400), floating wireframe shapes, bloom postprocessing, scroll-driven camera with parallax
-- **Hero** — Profile image with radial glow, morphing gradient name animation, staggered fade-up reveals
-- **Performance** — Immediate content, desktop-only lazy 3D scene, native cursor and reduced-motion support
+- **3D Lab** — Original procedural models, lights, shadows and six interpolated camera checkpoints tied to real section positions.
+- **Hero** — Editorial introduction, original 3D lab, portrait, clear résumé and project links.
+- **Performance** — Immediate readable content; desktop-only lazy 3D lab, pause/enable control, static fallback for mobile, reduced motion or unavailable WebGL.
 - **Tilt Cards** — 3D perspective rotate on mouse hover (projects, skills, about facts, contact links)
 - **Section Pages** — Standalone pages via `?section=` query param (About, Skills, Projects, Resume, Contact)
 - **Project Detail** — Standalone pages via `?project=` query param with full description, tags, links, screenshots

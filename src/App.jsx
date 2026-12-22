@@ -1,5 +1,5 @@
-import { lazy, Suspense, useState, useEffect, Component } from "react";
-import { ThemeProvider, useTheme } from "./context/ThemeContext";
+import { lazy } from "react";
+import { ThemeProvider } from "./context/ThemeContext";
 import SkipLink from "./components/SkipLink";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
@@ -12,35 +12,9 @@ import Footer from "./components/Footer";
 import ProjectDetail from "./components/ProjectDetail";
 import SectionPage from "./components/SectionPage";
 
-const AmbientScene = lazy(() => import("./components/AmbientScene"));
+import LabStage from "./components/LabStage";
 
-class SceneBoundary extends Component {
-  state = { failed: false };
-  static getDerivedStateFromError() { return { failed: true }; }
-  render() { return this.state.failed ? null : this.props.children; }
-}
-
-function Background() {
-  const { theme } = useTheme();
-  const [eligible, setEligible] = useState(false);
-  useEffect(() => {
-    const query = window.matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference) and (pointer: fine)");
-    let timer;
-    const update = () => {
-      clearTimeout(timer);
-      setEligible(false);
-      if (query.matches) timer = setTimeout(() => setEligible(true), 600);
-    };
-    update();
-    query.addEventListener("change", update);
-    return () => {
-      clearTimeout(timer);
-      query.removeEventListener("change", update);
-    };
-  }, []);
-  if (!eligible || theme === "light") return null;
-  return <SceneBoundary><Suspense fallback={null}><AmbientScene /></Suspense></SceneBoundary>;
-}
+const LabScene = lazy(() => import("./components/LabScene"));
 
 export default function App() {
   const params = new URLSearchParams(window.location.search);
@@ -54,14 +28,16 @@ export default function App() {
         <>
           <SkipLink />
           <Header />
-          <Background />
-          <main id="main" className="main--desktop" tabIndex={-1}>
-            <Hero />
-            <Projects limit={3} />
-            <About />
-            <Skills />
-            <Resume />
-            <Contact />
+          <main id="main" className="lab-layout" tabIndex={-1}>
+            <LabStage Scene={LabScene} />
+            <div className="lab-chapters">
+              <Hero />
+              <Projects limit={3} />
+              <About />
+              <Skills />
+              <Resume />
+              <Contact />
+            </div>
           </main>
           <Footer />
         </>

@@ -5,8 +5,19 @@ import TiltCard from "./TiltCard";
 
 function ProjectCard({ project }) {
   const detailUrl = `/?project=${encodeURIComponent(project.id)}`;
+  const visual = {
+    neuroroute: ["LLM", "R", "ML"],
+    "legal-rag": ["RAG", "§", "KG"],
+    netguard: ["ML", "✓", "API"]
+  }[project.id];
   return (
     <TiltCard as="article" className={`card card--project${project.featured ? " card--featured" : ""}`}>
+      {visual && <div className={"project-visual project-visual--" + project.id} aria-hidden="true">
+        <div className="project-visual__floor" />
+        <div className="project-visual__node project-visual__node--left">{visual[0]}</div>
+        <div className="project-visual__core">{visual[1]}</div>
+        <div className="project-visual__node project-visual__node--right">{visual[2]}</div>
+      </div>}
       <header className="card__header">
         <h3 className="card__title"><a href={detailUrl}>{project.title}</a></h3>
         {project.featured && <span className="badge badge--primary">Featured</span>}
